@@ -323,3 +323,12 @@ document.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{const k=b.datas
 v.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=v.getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
 img.addEventListener('dblclick',e=>{const r=v.getBoundingClientRect();zoom(2.5,e.clientX-r.left,e.clientY-r.top)});
 let d=null;v.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop};v.setPointerCapture(e.pointerId);v.classList.add('drag')});
+v.addEventListener('pointermove',e=>{if(!d)return;v.scrollLeft=d.l-(e.clientX-d.x);v.scrollTop=d.t-(e.clientY-d.y)});
+v.addEventListener('pointerup',()=>{d=null;v.classList.remove('drag')})})();
+
+const entitySelect=$('entity'),entityPicker=document.createElement('div');entityPicker.className='entity-picker';
+entitySelect.before(entityPicker);entityPicker.append(entitySelect);
+const entityToggle=document.createElement('button');entityToggle.type='button';entityToggle.className='entity-toggle';entityToggle.setAttribute('aria-expanded','false');entityToggle.setAttribute('aria-controls','entity-popover');
+const entityPopover=document.createElement('div');entityPopover.id='entity-popover';entityPopover.className='entity-popover';entityPopover.hidden=true;
+const entitySearch=document.createElement('input');entitySearch.type='search';entitySearch.className='entity-search';entitySearch.placeholder='Search tables...';entitySearch.setAttribute('aria-label','Search database tables');
+const entityOptions=document.createElement('div');entityOptions.className='entity-options';
