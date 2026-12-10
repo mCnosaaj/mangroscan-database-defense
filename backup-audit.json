@@ -9,9 +9,7 @@
     "v_tree_count_summaries",
     "v_user_effective_permissions"
   ],
-  "materialized_views": [
-    "mv_dashboard_mission_metrics"
-  ],
+  "materialized_views": ["mv_dashboard_mission_metrics"],
   "functions": [
     "ai_service_encrypted_key",
     "fn_reject_audit_mutation",
