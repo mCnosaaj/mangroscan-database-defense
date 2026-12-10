@@ -40,3 +40,11 @@ header .slide-picker select{display:none}
 
 .pgerd{margin:18px 0 22px;background:#fff;border:1px solid #cedacb;border-radius:12px;overflow:hidden}
 .pgerd-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#e6ede1;border-bottom:1px solid #cedacb;font-size:14px}
+.pgerd-bar b{margin-right:auto}
+.pgerd-bar button{padding:3px 11px;font-size:14px;background:#fff}
+.pgerd-bar a{font-weight:600}
+.pgerd-view{height:min(62vh,560px);overflow:auto;cursor:grab;background:#fbfcf8}
+.pgerd-view.drag{cursor:grabbing}
+.pgerd-view img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
+.pgerd-cap{font-size:14px;color:#58705f;margin:0;padding:8px 12px;border-top:1px solid #e1e8dc}
+@media print{.pgerd-view{height:auto;overflow:visible}.pgerd-bar{display:none}}
