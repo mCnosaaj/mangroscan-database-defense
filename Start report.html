@@ -90,3 +90,11 @@ section:first-child .hero{padding:22px 30px}
 .entity-popover[hidden]{display:none}
 .entity-search{width:100%;padding:11px 12px;font:14px 'Segoe UI',sans-serif;border:1px solid #c6d5bf;border-radius:7px;background:#f5f8f0;color:#173e32}
 .entity-search:focus{outline:2px solid #71996b;outline-offset:1px}
+.entity-options{max-height:270px;overflow:auto;scrollbar-width:thin;margin-top:8px}
+.entity-option{width:100%;display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:0;border-radius:6px;text-align:left;background:white;color:#244b3c;font-size:14px}
+.entity-option:hover,.entity-option:focus-visible{background:#edf3e6;outline:0}
+.entity-option[aria-current=true]{background:#dce9cf;font-weight:600;color:#173e32}
+.entity-empty{padding:16px 10px;color:#617468;font-size:14px}
+@media(max-width:760px){.entity-picker{display:block;margin:8px 0 0;width:100%}#entityPanel .map{grid-template-columns:1fr}}
+
+.entity-toggle{gap:18px;min-height:48px}
