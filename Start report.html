@@ -282,3 +282,11 @@ function renderResult(){
  const wrap=document.createElement('div');wrap.className='result-table-wrap';
  const table=document.createElement('table'),thead=document.createElement('thead'),tr=document.createElement('tr');
  headers.forEach(name=>{const th=document.createElement('th');th.scope='col';th.textContent=name.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());tr.append(th)});
+ thead.append(tr);table.append(thead);const tbody=document.createElement('tbody');
+ rowLines.forEach(line=>{const row=document.createElement('tr');line.split('|').forEach(value=>{const td=document.createElement('td');let v=value.trim();td.textContent=v==='t'?'True':v==='f'?'False':v;row.append(td)});tbody.append(row)});
+ table.append(tbody);wrap.append(table);resultArea.append(wrap);const count=document.createElement('span');count.className='result-count';count.textContent=rowLines.length+' '+(rowLines.length===1?'row':'rows');resultArea.append(count);
+}
+$('demo').addEventListener('change',renderResult);renderResult();
+const jumpSelect=$('jump');
+const picker=document.createElement('div');picker.className='slide-picker';
+jumpSelect.before(picker);picker.append(jumpSelect);
