@@ -637,7 +637,7 @@ header .picker-option::before {content:counter(slides,decimal-leading-zero);font
 header .picker-option span:first-child {display:block;flex:1;min-width:0}
 header .picker-option span:last-child {display:block;flex:0 0 12px;color:#27704e}
 header .picker-option:hover {background:#edf3e9}
-header .picker-option[aria-current="true"] {background:#e3efdd;color:#163e31;box-shadow:inset 3px 0 #43875e}
+header .picker-option[aria-current="true"] {background:#e3efdd;color:#163e31;box-shadow:none}
 header .picker-option:focus-visible {outline:2px solid #43875e;outline-offset:-2px}
 header .burger-navigation {display:flex;align-items:center;gap:14px}
 header .burger-navigation .current-slide-title {display:none}
@@ -719,6 +719,13 @@ section p, section li, section summary, section code, .chain .ent {overflow-wrap
 }
 @media print {
   .table-viewport {overflow:visible}
+}
+
+/* Desktop keeps the full slide selector; compact screens use the hamburger. */
+@media (min-width:761px) {
+  header .burger-navigation .picker-toggle {flex:1 1 auto;width:100%;min-width:0;min-height:46px;padding:12px 16px;font-size:15px;justify-content:space-between;text-align:left;background:#ffffff0b}
+  header .burger-navigation .picker-toggle > span {display:inline;color:inherit}
+  header .burger-navigation .picker-toggle::before,header .burger-navigation .picker-toggle::after {content:none;display:none}
 }
 </style><script id="responsive-report-script">// Use the existing accessible slide picker as a compact hamburger navigation.
 const slideButton = document.querySelector('.picker-toggle');
