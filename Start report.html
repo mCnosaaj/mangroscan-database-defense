@@ -307,3 +307,11 @@ show=function(i){
  }
  updatePicker();
  try{localStorage.setItem('mangroscan.currentSlide',String(pos))}catch{}
+};
+const initialTableHash=location.hash;
+let restoredSlide=0;
+try{
+ const saved=localStorage.getItem('mangroscan.currentSlide');
+ if(saved!==null && /^\d+$/.test(saved)){
+  restoredSlide=Math.min(Number(saved),sections.length-1);
+ }
