@@ -273,3 +273,12 @@ const outputPre=$('output');
 const resultArea=document.createElement('div');resultArea.id='formatted-output';outputPre.after(resultArea);outputPre.hidden=true;
 function renderResult(){
  const raw=outputs[+$('demo').value]||'';
+ const lines=raw.trim().split(/\r?\n/);
+ const divider=lines.findIndex(line=>/^[-+]+$/.test(line.trim()));
+ resultArea.replaceChildren();
+ if(divider<1){const pre=document.createElement('pre');pre.textContent=raw;resultArea.append(pre);return}
+ const headers=lines[divider-1].split('|').map(x=>x.trim());
+ const rowLines=lines.slice(divider+1).filter(line=>line.trim()&&!/^\(\d+ rows?\)$/.test(line.trim()));
+ const wrap=document.createElement('div');wrap.className='result-table-wrap';
+ const table=document.createElement('table'),thead=document.createElement('thead'),tr=document.createElement('tr');
+ headers.forEach(name=>{const th=document.createElement('th');th.scope='col';th.textContent=name.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());tr.append(th)});
