@@ -357,3 +357,11 @@ function openTableFromLink(){
  const name=new URLSearchParams(linkHash.slice(1)).get('table');
  if(!name||!catalog.some(t=>t.t===name))return;
  const index=sections.findIndex(section=>section.contains($('entityPanel')));
+ show(index);inspect(name);
+ history.replaceState(null,'',location.pathname+location.search);
+ requestAnimationFrame(()=>{$('entity').closest('label').scrollIntoView({block:'start',behavior:'smooth'})});
+}
+window.addEventListener('hashchange',openTableFromLink);openTableFromLink();
+
+const locateERD=document.createElement('a');locateERD.className='locate-erd';locateERD.textContent='Locate in ERD';entityPicker.closest('label').after(locateERD);
+function updateERDLink(){locateERD.href='assets/diagrams/MangroScan%20pgAdmin%20ERD.svg#table='+encodeURIComponent(entitySelect.value);locateERD.setAttribute('aria-label','Locate '+entitySelect.value+' in the full ERD')}
