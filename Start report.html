@@ -173,3 +173,12 @@ section.cover>p.cover-meta{margin:18px 0 8px;font-size:13px;color:#6a7f71;letter
 .table-sql{margin:20px;border-top:1px solid #e0e8da;padding-top:20px}.table-sql h4{margin:0 0 8px;font-size:16px}.table-sql p{font-size:14px;color:#617468;line-height:1.7}.sql-card{border-radius:12px;overflow:hidden;background:#172b25;color:#e8f1e5}.sql-card-bar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid #365044;font-size:12px;letter-spacing:.04em}.sql-card-bar button{background:#29483a;color:white;border:1px solid #58725e;border-radius:6px;padding:6px 12px;font-size:12px}.sql-card pre{margin:0;padding:20px;background:transparent;color:inherit;font-size:13px;line-height:1.8;border-radius:0;max-height:450px;overflow:auto;white-space:pre}.sql-keyword{color:#b6dca1}
 .cover-path{display:none;margin:24px 0 0}
 .cover-path .path-head{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.cover-path .path-meta{display:block;font-size:13px;color:#6a7f71;letter-spacing:.02em}
+.cover-path .path-label{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#5a7a69}
+.cover-path ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.cover-path li:not(:last-child) button::before{content:"";position:absolute;left:46px;right:10px;top:17px;height:2px;border-radius:2px;background:#b9d2bd}
+.cover-path button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:10px;width:100%;text-align:left;background:none;border:0;padding:0;color:#163c34;cursor:pointer}
+.cover-path i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#103d35;color:#fff;font:600 15px/1 Georgia,serif;font-style:normal;box-shadow:0 0 0 5px #f4f6ee;transition:background .15s ease,transform .15s ease}
+.cover-path button:hover i,.cover-path button:focus-visible i{background:#3f8f5f;transform:scale(1.08)}
+.cover-path button:focus-visible{outline:none}
+.cover-path span{display:flex;flex-direction:column;gap:2px}
