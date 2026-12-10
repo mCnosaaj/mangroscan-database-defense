@@ -315,3 +315,11 @@ try{
  if(saved!==null && /^\d+$/.test(saved)){
   restoredSlide=Math.min(Number(saved),sections.length-1);
  }
+}catch{}
+show(restoredSlide);
+(()=>{const v=document.getElementById('pgerdView'),img=document.getElementById('pgerdImg');if(!v||!img)return;let z=1;
+function zoom(f,cx,cy){const r=v.getBoundingClientRect();cx=cx??r.width/2;cy=cy??r.height/2;const px=(v.scrollLeft+cx)/v.scrollWidth,py=(v.scrollTop+cy)/v.scrollHeight;z=Math.max(1,Math.min(12,z*f));img.style.width=(z*100)+'%';v.scrollLeft=px*v.scrollWidth-cx;v.scrollTop=py*v.scrollHeight-cy}
+document.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{const k=b.dataset.pz;if(k==='fit'){z=1;img.style.width='100%';v.scrollTo(0,0)}else zoom(k==='in'?1.4:1/1.4)});
+v.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();const r=v.getBoundingClientRect();zoom(e.deltaY<0?1.2:1/1.2,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+img.addEventListener('dblclick',e=>{const r=v.getBoundingClientRect();zoom(2.5,e.clientX-r.left,e.clientY-r.top)});
+let d=null;v.addEventListener('pointerdown',e=>{d={x:e.clientX,y:e.clientY,l:v.scrollLeft,t:v.scrollTop};v.setPointerCapture(e.pointerId);v.classList.add('drag')});
