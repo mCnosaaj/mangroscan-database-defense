@@ -2,7 +2,7 @@
 
 Sole source: `mangroscan_backup_10_12_2026.sql` (PostgreSQL 18.4).
 
-59 app tables, 109 foreign keys, four regular views, one materialized view, five functions, zero stored procedures and 40 triggers. The ERD, table definitions, row counts and role allocations are extracted from this backup. The website does not connect to a database. No row-level personal data or credentials are published.
+59 app tables, 109 foreign keys, four regular views, one materialized view, five functions, zero stored procedures and 40 triggers. The slide 4 ERD is the saved pgAdmin diagram (`mangroscan-erd.pgerd`, 75 app + 14 public tables). Table definitions, row counts and role allocations are extracted from this backup. The website does not connect to a database. No row-level personal data or credentials are published.
 
 Restore the original backup in PostgreSQL for live queries. `sql/02 - Live demonstration.sql` contains read-only examples. The old reporting-lab installer is retired.
 
