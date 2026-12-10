@@ -140,3 +140,11 @@ header a.brand-logo{text-decoration:none}header a.brand-logo:focus-visible{outli
 
 /* ---- cover (slide 1) ---- */
 .cover{padding-top:1vh}
+.cover-top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}
+.cover-eyebrow{display:flex;width:fit-content;margin-bottom:22px;align-items:center;gap:10px;padding:7px 15px;border-radius:999px;background:#fff;border:1px solid #cfdccb;color:#2b5a4b;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;box-shadow:0 1px 2px #0f3d3512}
+.cover-eyebrow i{width:8px;height:8px;border-radius:50%;background:#3f8f5f;box-shadow:0 0 0 4px #3f8f5f26}
+.cover h1{font-size:clamp(56px,6.4vw,96px);letter-spacing:-.02em;line-height:1;margin:0 0 18px}
+section.cover .project-subtitle{font-size:13.5px;font-weight:700;letter-spacing:.11em;line-height:1.7;color:#2d5c4d;margin:0;max-width:720px;text-wrap:balance}
+section.cover .project-subtitle::after{content:"";display:block;width:48px;height:3px;border-radius:3px;background:#3f8f5f;margin:16px 0 14px}
+.cover p.lead{font-size:clamp(18px,1.55vw,22px);line-height:1.55;margin:0;max-width:560px;color:#4a6459;text-wrap:balance}
+.cover-art{position:relative;justify-self:center;width:min(100%,300px);aspect-ratio:1.18;display:grid;place-items:center;padding:18px 22px;border-radius:26px;background:radial-gradient(circle at 50% 38%,#4f9a72 0%,#2c6d52 45%,#163f35 100%);box-shadow:0 24px 44px -24px #103d35b3,inset 0 0 0 1px #ffffff1f}
