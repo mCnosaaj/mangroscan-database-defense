@@ -1,21 +1,9 @@
-# MangroScan Database Defense
+# MangroScan database report
 
-Interactive IT228 database presentation with an ERD explorer, table details, SQL examples, views, procedures, and trigger demonstrations.
+Sole source: `mangroscan_backup_10_12_2026.sql` (PostgreSQL 18.4).
 
-## Run locally
+59 app tables, 109 foreign keys, four regular views, one materialized view, five functions, zero stored procedures and 40 triggers. The ERD, table definitions, row counts and role allocations are extracted from this backup. The website does not connect to a database. No row-level personal data or credentials are published.
 
-Run this command in the repository folder:
+Restore the original backup in PostgreSQL for live queries. `sql/02 - Live demonstration.sql` contains read-only examples. The old reporting-lab installer is retired.
 
-```sh
-python -m http.server 8080 --bind 127.0.0.1
-```
-
-Open http://localhost:8080/ in a browser.
-
-The presentation uses saved database metadata. The SQL scripts in sql/ support a separate pgAdmin demonstration.
-
-The saved pgAdmin ERD contains 89 tables and 153 foreign keys. The supplied SQL backup represents 59 application tables. Synthetic reporting data is labeled in the presentation.
-
-## Repository history
-
-The existing website was uploaded in 58 import commits. These commits describe packaging batches, rather than earlier development activity.
+Serve this directory with `python -m http.server 8080 --bind 127.0.0.1` and open `Start%20report.html`. `backup-audit.json` records the source hash and extracted inventory.

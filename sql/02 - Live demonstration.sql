@@ -1,68 +1,142 @@
--- Report population
-SELECT 'organizations' AS relation, count(*) AS records FROM mangro_report.organizations
+-- Read-only demonstration for mangroscan_backup_10_12_2026.sql.
+-- Restore the original backup first; no additional schema is needed.
+
+-- Backup table counts
+SELECT 'accuracy_metrics' AS table_name, count(*) AS rows FROM app.accuracy_metrics
 UNION ALL
-SELECT 'drones' AS relation, count(*) AS records FROM mangro_report.drones
+SELECT 'age_estimations' AS table_name, count(*) AS rows FROM app.age_estimations
 UNION ALL
-SELECT 'drone_sensors' AS relation, count(*) AS records FROM mangro_report.drone_sensors
+SELECT 'ai_model_versions' AS table_name, count(*) AS rows FROM app.ai_model_versions
 UNION ALL
-SELECT 'sensor_calibrations' AS relation, count(*) AS records FROM mangro_report.sensor_calibrations
+SELECT 'ai_models' AS table_name, count(*) AS rows FROM app.ai_models
 UNION ALL
-SELECT 'roles' AS relation, count(*) AS records FROM mangro_report.roles
+SELECT 'ai_services' AS table_name, count(*) AS rows FROM app.ai_services
 UNION ALL
-SELECT 'permissions' AS relation, count(*) AS records FROM mangro_report.permissions
+SELECT 'audit_logs' AS table_name, count(*) AS rows FROM app.audit_logs
 UNION ALL
-SELECT 'role_permissions' AS relation, count(*) AS records FROM mangro_report.role_permissions;
+SELECT 'batteries' AS table_name, count(*) AS rows FROM app.batteries
+UNION ALL
+SELECT 'cache' AS table_name, count(*) AS rows FROM app.cache
+UNION ALL
+SELECT 'cache_locks' AS table_name, count(*) AS rows FROM app.cache_locks
+UNION ALL
+SELECT 'canopy_height_estimations' AS table_name, count(*) AS rows FROM app.canopy_height_estimations
+UNION ALL
+SELECT 'confidence_flags' AS table_name, count(*) AS rows FROM app.confidence_flags
+UNION ALL
+SELECT 'drone_sensors' AS table_name, count(*) AS rows FROM app.drone_sensors
+UNION ALL
+SELECT 'drones' AS table_name, count(*) AS rows FROM app.drones
+UNION ALL
+SELECT 'exported_files' AS table_name, count(*) AS rows FROM app.exported_files
+UNION ALL
+SELECT 'failed_jobs' AS table_name, count(*) AS rows FROM app.failed_jobs
+UNION ALL
+SELECT 'flight_checklists' AS table_name, count(*) AS rows FROM app.flight_checklists
+UNION ALL
+SELECT 'flight_sessions' AS table_name, count(*) AS rows FROM app.flight_sessions
+UNION ALL
+SELECT 'flight_waypoints' AS table_name, count(*) AS rows FROM app.flight_waypoints
+UNION ALL
+SELECT 'geospatial_layers' AS table_name, count(*) AS rows FROM app.geospatial_layers
+UNION ALL
+SELECT 'ground_truth_tree_records' AS table_name, count(*) AS rows FROM app.ground_truth_tree_records
+UNION ALL
+SELECT 'job_batches' AS table_name, count(*) AS rows FROM app.job_batches
+UNION ALL
+SELECT 'jobs' AS table_name, count(*) AS rows FROM app.jobs
+UNION ALL
+SELECT 'mangrove_species' AS table_name, count(*) AS rows FROM app.mangrove_species
+UNION ALL
+SELECT 'mangrove_tree_entities' AS table_name, count(*) AS rows FROM app.mangrove_tree_entities
+UNION ALL
+SELECT 'media_assets' AS table_name, count(*) AS rows FROM app.media_assets
+UNION ALL
+SELECT 'migrations' AS table_name, count(*) AS rows FROM app.migrations
+UNION ALL
+SELECT 'mission_team_members' AS table_name, count(*) AS rows FROM app.mission_team_members
+UNION ALL
+SELECT 'model_runs' AS table_name, count(*) AS rows FROM app.model_runs
+UNION ALL
+SELECT 'monitoring_plots' AS table_name, count(*) AS rows FROM app.monitoring_plots
+UNION ALL
+SELECT 'notification_logs' AS table_name, count(*) AS rows FROM app.notification_logs
+UNION ALL
+SELECT 'organization_requests' AS table_name, count(*) AS rows FROM app.organization_requests
+UNION ALL
+SELECT 'organizations' AS table_name, count(*) AS rows FROM app.organizations
+UNION ALL
+SELECT 'password_reset_tokens' AS table_name, count(*) AS rows FROM app.password_reset_tokens
+UNION ALL
+SELECT 'permissions' AS table_name, count(*) AS rows FROM app.permissions
+UNION ALL
+SELECT 'personal_access_tokens' AS table_name, count(*) AS rows FROM app.personal_access_tokens
+UNION ALL
+SELECT 'photogrammetry_products' AS table_name, count(*) AS rows FROM app.photogrammetry_products
+UNION ALL
+SELECT 'processing_jobs' AS table_name, count(*) AS rows FROM app.processing_jobs
+UNION ALL
+SELECT 'refresh_tokens' AS table_name, count(*) AS rows FROM app.refresh_tokens
+UNION ALL
+SELECT 'report_jobs' AS table_name, count(*) AS rows FROM app.report_jobs
+UNION ALL
+SELECT 'reports' AS table_name, count(*) AS rows FROM app.reports
+UNION ALL
+SELECT 'role_permissions' AS table_name, count(*) AS rows FROM app.role_permissions
+UNION ALL
+SELECT 'roles' AS table_name, count(*) AS rows FROM app.roles
+UNION ALL
+SELECT 'sensor_calibrations' AS table_name, count(*) AS rows FROM app.sensor_calibrations
+UNION ALL
+SELECT 'sensor_datasets' AS table_name, count(*) AS rows FROM app.sensor_datasets
+UNION ALL
+SELECT 'share_links' AS table_name, count(*) AS rows FROM app.share_links
+UNION ALL
+SELECT 'site_boundaries' AS table_name, count(*) AS rows FROM app.site_boundaries
+UNION ALL
+SELECT 'species_classification_results' AS table_name, count(*) AS rows FROM app.species_classification_results
+UNION ALL
+SELECT 'species_growth_models' AS table_name, count(*) AS rows FROM app.species_growth_models
+UNION ALL
+SELECT 'survey_missions' AS table_name, count(*) AS rows FROM app.survey_missions
+UNION ALL
+SELECT 'survey_sites' AS table_name, count(*) AS rows FROM app.survey_sites
+UNION ALL
+SELECT 'system_settings' AS table_name, count(*) AS rows FROM app.system_settings
+UNION ALL
+SELECT 'tree_observations' AS table_name, count(*) AS rows FROM app.tree_observations
+UNION ALL
+SELECT 'upload_sessions' AS table_name, count(*) AS rows FROM app.upload_sessions
+UNION ALL
+SELECT 'user_registration_requests' AS table_name, count(*) AS rows FROM app.user_registration_requests
+UNION ALL
+SELECT 'user_roles' AS table_name, count(*) AS rows FROM app.user_roles
+UNION ALL
+SELECT 'user_settings' AS table_name, count(*) AS rows FROM app.user_settings
+UNION ALL
+SELECT 'users' AS table_name, count(*) AS rows FROM app.users
+UNION ALL
+SELECT 'validation_matches' AS table_name, count(*) AS rows FROM app.validation_matches
+UNION ALL
+SELECT 'validation_sessions' AS table_name, count(*) AS rows FROM app.validation_sessions;
 
--- Role allocation
-SELECT role_code, role_name, count(*) AS permissions
-FROM mangro_report.role_access
-WHERE role_code IN ('TEAM-01','TEAM-02','TEAM-03','TEAM-04')
-GROUP BY role_code, role_name ORDER BY role_code;
+-- Regular views
+SELECT schemaname, viewname FROM pg_views WHERE schemaname = 'app' ORDER BY viewname;
 
--- Find aircraft without sensors
-SELECT d.drone_name FROM mangro_report.drones d
-LEFT JOIN mangro_report.drone_sensors s USING (drone_id)
-WHERE s.sensor_id IS NULL;
+-- Role permission allocations
+SELECT r.role_code, r.role_name, count(rp.permission_id) AS permissions
+FROM app.roles r LEFT JOIN app.role_permissions rp USING (role_id)
+GROUP BY r.role_id, r.role_code, r.role_name ORDER BY r.role_code;
 
--- fleet_inventory
-SELECT * FROM mangro_report.fleet_inventory ORDER BY 1,2 LIMIT 5;
+-- Trigger inventory
+SELECT trigger_name, event_manipulation, event_object_table
+FROM information_schema.triggers WHERE trigger_schema = 'app'
+ORDER BY trigger_name, event_manipulation;
 
--- calibration_log
-SELECT * FROM mangro_report.calibration_log ORDER BY 1,2 LIMIT 5;
+-- View tree summaries
+SELECT * FROM app.v_tree_count_summaries ORDER BY mission_id, species_id;
 
--- service_queue
-SELECT * FROM mangro_report.service_queue ORDER BY 1,2 LIMIT 5;
-
--- role_access
-SELECT * FROM mangro_report.role_access ORDER BY 1,2 LIMIT 5;
-
--- organization_access
-SELECT * FROM mangro_report.organization_access ORDER BY 1,2 LIMIT 5;
-
--- fleet_size
-CALL mangro_report.fleet_size('Estuary North', NULL);
-
--- average_endurance
-CALL mangro_report.average_endurance('Estuary North', NULL);
-
--- longest_endurance
-CALL mangro_report.longest_endurance('Estuary North', NULL);
-
--- installed_sensors
-CALL mangro_report.installed_sensors('Estuary North', NULL);
-
--- failed_checks
-CALL mangro_report.failed_checks('2026-11-01','2026-11-30', NULL);
-
--- first_check
-CALL mangro_report.first_check('rgb_camera', NULL);
-
--- access_count
-CALL mangro_report.access_count('TEAM-01', NULL);
-
--- Test the timestamp trigger
-BEGIN;
-UPDATE mangro_report.drones SET drone_name = drone_name
-WHERE drone_id = md5('drone1')::uuid
-RETURNING drone_name, updated_at IS NOT NULL AS timestamp_set;
-ROLLBACK;
+-- Inspect function definitions
+SELECT p.proname, pg_get_functiondef(p.oid)
+FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+WHERE n.nspname = 'app' AND p.prokind = 'f' ORDER BY p.proname;
