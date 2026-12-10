@@ -348,3 +348,12 @@ entityToggle.onclick=()=>{const open=entityPopover.hidden;entityPopover.hidden=!
 entitySearch.oninput=populateEntities;
 entityPicker.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEntity();entityToggle.focus();e.stopPropagation()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();const buttons=[...entityOptions.querySelectorAll('button')];if(!buttons.length)return;const current=buttons.indexOf(document.activeElement);buttons[(current+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()}});
 entityOptions.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',e=>{if(!entityPicker.contains(e.target))closeEntity()});
+inspect(entitySelect.value);
+document.querySelector('a.brand-logo').addEventListener('click',e=>{e.preventDefault();closePicker();closeEntity();show(0)});
+let initialLinkHandled=false;
+function openTableFromLink(){
+ const linkHash=location.hash||(!initialLinkHandled?initialTableHash:'');
+ initialLinkHandled=true;
+ const name=new URLSearchParams(linkHash.slice(1)).get('table');
+ if(!name||!catalog.some(t=>t.t===name))return;
+ const index=sections.findIndex(section=>section.contains($('entityPanel')));
