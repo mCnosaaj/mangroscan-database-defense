@@ -290,3 +290,11 @@ $('demo').addEventListener('change',renderResult);renderResult();
 const jumpSelect=$('jump');
 const picker=document.createElement('div');picker.className='slide-picker';
 jumpSelect.before(picker);picker.append(jumpSelect);
+const toggle=document.createElement('button');toggle.className='picker-toggle';toggle.type='button';toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-controls','slide-menu');
+const menu=document.createElement('div');menu.className='picker-menu';menu.id='slide-menu';menu.hidden=true;menu.setAttribute('aria-label','Choose a slide');
+picker.append(toggle,menu);
+function closePicker(){menu.hidden=true;toggle.setAttribute('aria-expanded','false')}
+function updatePicker(){toggle.replaceChildren(document.createTextNode(jumpSelect.options[pos].text));const chevron=document.createElement('span');chevron.textContent='▾';chevron.setAttribute('aria-hidden','true');toggle.append(chevron);[...menu.children].forEach((b,i)=>{b.setAttribute('aria-current',String(i===pos));b.lastChild.textContent=i===pos?'•':''})}
+[...jumpSelect.options].forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.className='picker-option';const label=document.createElement('span');label.textContent=option.text;const check=document.createElement('span');check.setAttribute('aria-hidden','true');b.append(label,check);b.onclick=()=>{show(i);closePicker();toggle.focus()};menu.append(b)});
+toggle.onclick=()=>{const opening=menu.hidden;menu.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));if(opening)menu.children[pos].focus()};
+picker.addEventListener('keydown',e=>{if(e.key==='Escape'){closePicker();toggle.focus();e.stopPropagation()}if(!menu.hidden&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();let index=[...menu.children].indexOf(document.activeElement);index=e.key==='Home'?0:e.key==='End'?menu.children.length-1:(index+(e.key==='ArrowDown'?1:-1)+menu.children.length)%menu.children.length;menu.children[index].focus()}});
