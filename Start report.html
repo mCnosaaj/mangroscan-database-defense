@@ -340,3 +340,11 @@ function populateEntities(){
   const b=document.createElement('button');b.type='button';b.className='entity-option';b.setAttribute('aria-current',String(o.value===entitySelect.value));b.textContent=o.text;
   if(o.value===entitySelect.value){const mark=document.createElement('span');mark.textContent='Selected';mark.style.fontSize='11px';b.append(mark)}
   b.onclick=()=>{inspect(o.value);closeEntity();entityToggle.focus()};entityOptions.append(b);
+ });
+ if(!entityOptions.children.length){const empty=document.createElement('div');empty.className='entity-empty';empty.textContent='No matching tables';entityOptions.append(empty)}
+}
+const originalInspect=inspect;inspect=function(name){originalInspect(name);entityToggle.replaceChildren();const nameLabel=document.createElement('span');nameLabel.textContent=name;const arrow=document.createElement('span');arrow.className='entity-chevron';arrow.setAttribute('aria-hidden','true');entityToggle.append(nameLabel,arrow);populateEntities()};
+entityToggle.onclick=()=>{const open=entityPopover.hidden;entityPopover.hidden=!open;entityToggle.setAttribute('aria-expanded',String(open));if(open){entitySearch.value='';populateEntities();const selected=entityOptions.querySelector('[aria-current=true]');if(selected){selected.focus();selected.scrollIntoView({block:'nearest'})}}};
+entitySearch.oninput=populateEntities;
+entityPicker.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEntity();entityToggle.focus();e.stopPropagation()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();const buttons=[...entityOptions.querySelectorAll('button')];if(!buttons.length)return;const current=buttons.indexOf(document.activeElement);buttons[(current+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length].focus()}});
+entityOptions.addEventListener('click',e=>e.stopPropagation());document.addEventListener('click',e=>{if(!entityPicker.contains(e.target))closeEntity()});
