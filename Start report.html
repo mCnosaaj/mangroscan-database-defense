@@ -48,3 +48,12 @@ header .slide-picker select{display:none}
 .pgerd-view img{display:block;width:100%;height:auto;max-width:none;user-select:none;-webkit-user-drag:none}
 .pgerd-cap{font-size:14px;color:#58705f;margin:0;padding:8px 12px;border-top:1px solid #e1e8dc}
 @media print{.pgerd-view{height:auto;overflow:visible}.pgerd-bar{display:none}}
+
+section:first-child.active{display:flex;flex-direction:column;min-height:calc(100dvh - 205px)}
+section:first-child h1{font-size:clamp(34px,4.1vw,58px);margin:0 0 10px}
+section:first-child .project-subtitle{font-size:clamp(14px,1.15vw,18px);margin:0 0 12px;line-height:1.4}
+section:first-child .lead{font-size:clamp(16px,1.4vw,21px);margin:0 0 16px}
+section:first-child .hero{flex:1;margin:0 0 14px;padding:clamp(20px,3vh,36px) clamp(24px,3vw,44px);gap:24px}
+section:first-child .hero h2{font-size:clamp(28px,3.1vw,44px);margin:0 0 20px}
+section:first-child .hero p{margin:0;font-size:16px;max-width:580px}
+section:first-child .figure strong{font-size:clamp(60px,7vw,90px);line-height:1.1}
