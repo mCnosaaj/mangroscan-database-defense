@@ -658,4 +658,136 @@ const inspectBeforeTableSQL=inspect;inspect=function(name){inspectBeforeTableSQL
  document.addEventListener('pointermove',e=>{const card=e.target.closest&&e.target.closest('.stats>div,.src');if(!card)return;const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});
 })();
 /* end motion v1 */
+</script><style id="responsive-report">/* Responsive report: contain wide data without clipping the page. */
+header .slide-picker span {display:inline;color:inherit}
+header .brand-logo span {display:inline}
+header .picker-menu {z-index:250;background:#fbfcf8;border:1px solid #d3dfd3;padding:8px;border-radius:16px;box-shadow:0 16px 40px #071e3040;counter-reset:slides;color:#193f35}
+header .picker-option {counter-increment:slides;display:flex;gap:12px;min-height:48px;margin:2px 0;padding:11px 12px;color:#365a4c;background:transparent;border-radius:10px;font-size:14px;line-height:1.4}
+header .picker-option::before {content:counter(slides,decimal-leading-zero);font:600 11px/1.5 Consolas,monospace;letter-spacing:.04em;color:#7a8d80;flex:0 0 22px}
+header .picker-option span:first-child {display:block;flex:1;min-width:0}
+header .picker-option span:last-child {display:block;flex:0 0 12px;color:#27704e}
+header .picker-option:hover {background:#edf3e9}
+header .picker-option[aria-current="true"] {background:#e3efdd;color:#163e31;box-shadow:inset 3px 0 #43875e}
+header .picker-option:focus-visible {outline:2px solid #43875e;outline-offset:-2px}
+header .burger-navigation {display:flex;align-items:center;gap:14px}
+header .burger-navigation .current-slide-title {display:none}
+header .burger-navigation {justify-content:flex-end}
+header .burger-navigation .picker-toggle {position:relative;flex:0 0 46px;width:46px;min-height:46px;padding:0;font-size:0;border-radius:12px;background:#ffffff0b;border:1px solid #a6c3ad55}
+header .burger-navigation .picker-toggle > span {display:none}
+header .burger-navigation .picker-toggle::before,header .burger-navigation .picker-toggle::after {content:"";position:absolute;left:12px;right:12px;height:2px;border-radius:2px;background:#edf5e9;transition:transform .18s ease,box-shadow .18s ease,top .18s ease}
+header .burger-navigation .picker-toggle::before {top:15px;box-shadow:0 7px #edf5e9}
+header .burger-navigation .picker-toggle::after {top:29px}
+header .burger-navigation .picker-toggle[aria-expanded="true"]::before {top:22px;transform:rotate(45deg);box-shadow:none}
+header .burger-navigation .picker-toggle[aria-expanded="true"]::after {top:22px;transform:rotate(-45deg)}
+header .burger-navigation .picker-toggle:hover {background:#ffffff18}
+@media(prefers-reduced-motion:reduce) {header .burger-navigation .picker-toggle::before,header .burger-navigation .picker-toggle::after {transition:none}}
+main, main section, .map > div, .demo-grid > div, .src, .note {min-width:0}
+section p, section li, section summary, section code, .chain .ent {overflow-wrap:anywhere}
+.table-viewport {max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;border-radius:16px;margin:16px 0;scrollbar-width:thin}
+.table-viewport:focus-visible {outline:3px solid #3f8f5f;outline-offset:3px}
+.table-viewport > table {margin:0}
+.table-viewport th,.table-viewport td {overflow-wrap:anywhere}
+.pm .stats > div {min-width:0}
+.pm .stats span {overflow-wrap:anywhere}
+.map,.demo-grid {max-width:100%}
+#entityPanel .map > div {min-width:0}
+#entityPanel td {overflow-wrap:anywhere}
+@media (max-width:1024px) {
+  main {padding-left:24px;padding-right:24px}
+  .table-viewport > table {min-width:640px}
+  .cover-path ol {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .cover-path button {width:100%;min-width:0}
+  .pm .counts {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pgerd-bar {flex-wrap:wrap}
+  .pgerd-bar b {min-width:0;overflow-wrap:anywhere}
+  section.pm label select {min-width:0;width:100%;max-width:100%}
+}
+@media (max-width:600px) {
+  main {padding:22px 16px}
+  header {flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:linear-gradient(120deg,#103d35,#1c5042);border-bottom:1px solid #65866c44;box-shadow:0 6px 24px #0b30251a}
+  header .brand-logo {font-size:21px;letter-spacing:-.4px;height:32px}
+  header .brand-logo img {width:38px;height:34px}
+  header .slide-picker {width:auto;flex:0 0 46px;margin-left:auto;min-width:0;position:static}
+  header {position:sticky}
+  header .picker-toggle {width:100%;min-height:48px;text-align:left;padding:12px 14px;font-size:14px;border:1px solid #9eb9a66b;background:#ffffff0d;border-radius:12px;box-shadow:inset 0 1px #ffffff0a}
+  header .picker-toggle>span {display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:#ffffff12;color:#d5e6d6}
+  header .picker-menu {max-height:min(65dvh,500px);top:calc(100% + 8px);left:16px;right:16px;width:auto;overflow-y:auto;scrollbar-color:#9db6a0 #fbfcf8}
+  .picker-option {min-height:44px}
+  .cover-top,.cover-q {gap:18px}
+  .cover-q {padding:22px 18px}
+  .cover-path ol {grid-template-columns:1fr}
+  .cover-path button {min-height:60px}
+  .cover-path em {white-space:normal}
+  .pm .stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pm .stats > div {padding:14px 16px}
+  .pm .counts {grid-template-columns:1fr}
+  .pm .chain {flex-direction:column;align-items:stretch;padding:16px}
+  .pm .chain .ent {text-align:center;min-width:0}
+  .pm .chain .rel {justify-content:center;white-space:normal;text-align:center}
+  section.pm > p:not(.lead):not(.kicker) {padding:14px 16px}
+  .pm .src,.pm .note {padding:18px 16px}
+  section.pm pre {padding:14px;max-width:100%}
+  .table-sql {margin:14px}
+  .sql-card-bar {gap:10px;padding:10px 12px}
+  .table-viewport {overflow:visible;border-radius:0}
+  .table-viewport > table.mobile-records {min-width:0;border:0;background:transparent;box-shadow:none;border-radius:0}
+  table.mobile-records > thead {position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  table.mobile-records > tbody {display:grid;gap:12px}
+  table.mobile-records > tbody > tr {display:block;border:1px solid #d6e1d2;border-radius:14px;background:#fff;overflow:hidden;padding:6px 14px}
+  section.pm table.mobile-records > tbody > tr > td {display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px;padding:10px 0;min-width:0;text-align:left;white-space:normal;font-size:14px;border-bottom:1px solid #e6ede2}
+  section.pm table.mobile-records > tbody > tr > td:last-child {border-bottom:0}
+  table.mobile-records td::before {content:attr(data-label);font:600 11px/1.5 'Segoe UI',Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#567362;overflow-wrap:normal}
+  table.mobile-records td > * {min-width:0;max-width:100%}
+  table.mobile-records .cell-value {white-space:normal;overflow-wrap:anywhere;word-break:break-word}
+  .result-table-wrap {max-width:100%}
+  .pgerd-note {display:flex;flex-direction:column;align-items:flex-start}
+  .pgerd-note > * {min-width:0;max-width:100%;white-space:normal}
+  .pgerd-view {height:50dvh;min-height:260px}
+  footer {gap:10px;padding-left:16px;padding-right:16px}
+  footer button {min-height:44px;font-size:14px}
+  footer #page {font-size:13px}
+}
+@media print {
+  .table-viewport {overflow:visible}
+}
+</style><script id="responsive-report-script">// Use the existing accessible slide picker as a compact hamburger navigation.
+const slideButton = document.querySelector('.picker-toggle');
+if (slideButton) {
+  const navigation = slideButton.closest('.slide-picker');
+  navigation.classList.add('burger-navigation');
+  slideButton.setAttribute('aria-label', 'Open slide navigation');
+  slideButton.title = 'Slide navigation';
+  const currentSlide = document.createElement('span');
+  currentSlide.className = 'current-slide-title';
+  currentSlide.setAttribute('aria-live', 'polite');
+  navigation.prepend(currentSlide);
+  const syncSlideTitle = () => {
+    currentSlide.textContent = slideButton.textContent.replace(/[▾•]/g, '').trim();
+    slideButton.setAttribute('aria-label', slideButton.getAttribute('aria-expanded') === 'true' ? 'Close slide navigation' : 'Open slide navigation');
+  };
+  new MutationObserver(syncSlideTitle).observe(slideButton, {childList:true, subtree:true, attributes:true, attributeFilter:['aria-expanded']});
+  syncSlideTitle();
+}
+// Preserve native table semantics; phone layouts show each field beside its label.
+document.querySelectorAll('section.pm > table, section.pm > details > table').forEach(table => {
+  const headings = [...table.querySelectorAll('thead th')].map(th => th.textContent.trim());
+  if (!headings.length) return;
+  table.classList.add('mobile-records');
+  table.querySelectorAll('tbody tr').forEach(row => {
+    [...row.cells].forEach((cell, index) => {
+      cell.dataset.label = headings[index] || 'Details';
+      const value = document.createElement('div');
+      value.className = 'cell-value';
+      while (cell.firstChild) value.append(cell.firstChild);
+      cell.append(value);
+    });
+  });
+  const panel = document.createElement('div');
+  panel.className = 'table-viewport';
+  panel.tabIndex = 0;
+  panel.setAttribute('role', 'region');
+  panel.setAttribute('aria-label', (table.closest('section').querySelector('h1')?.textContent || 'Report') + ' table');
+  table.before(panel);
+  panel.append(table);
+});
 </script></html>
