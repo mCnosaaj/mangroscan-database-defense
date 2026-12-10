@@ -332,3 +332,11 @@ const entityToggle=document.createElement('button');entityToggle.type='button';e
 const entityPopover=document.createElement('div');entityPopover.id='entity-popover';entityPopover.className='entity-popover';entityPopover.hidden=true;
 const entitySearch=document.createElement('input');entitySearch.type='search';entitySearch.className='entity-search';entitySearch.placeholder='Search tables...';entitySearch.setAttribute('aria-label','Search database tables');
 const entityOptions=document.createElement('div');entityOptions.className='entity-options';
+entityPopover.append(entityOptions);entityPicker.append(entityToggle,entityPopover);
+function closeEntity(){entityPopover.hidden=true;entityToggle.setAttribute('aria-expanded','false')}
+function populateEntities(){
+ entityOptions.replaceChildren();const term=entitySearch.value.toLowerCase();
+ [...entitySelect.options].filter(o=>o.text.toLowerCase().includes(term)).forEach(o=>{
+  const b=document.createElement('button');b.type='button';b.className='entity-option';b.setAttribute('aria-current',String(o.value===entitySelect.value));b.textContent=o.text;
+  if(o.value===entitySelect.value){const mark=document.createElement('span');mark.textContent='Selected';mark.style.fontSize='11px';b.append(mark)}
+  b.onclick=()=>{inspect(o.value);closeEntity();entityToggle.focus()};entityOptions.append(b);
