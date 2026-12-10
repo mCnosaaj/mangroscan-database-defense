@@ -32,3 +32,11 @@ header .slide-picker select{display:none}
 .result-table-wrap th{font-weight:600;background:#e2ebdb;color:#163c34;padding:12px 15px}
 .result-table-wrap td{padding:12px 15px}
 .result-table-wrap tbody tr:last-child td{border-bottom:0}
+.result-table-wrap tbody tr:nth-child(even){background:#f6f8f2}
+.result-count{display:block;color:#58705f;font-size:13px;padding:10px 2px}
+.split{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.split>div{min-width:0}
+@media(max-width:960px){.split{grid-template-columns:1fr}}
+
+.pgerd{margin:18px 0 22px;background:#fff;border:1px solid #cedacb;border-radius:12px;overflow:hidden}
+.pgerd-bar{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#e6ede1;border-bottom:1px solid #cedacb;font-size:14px}
