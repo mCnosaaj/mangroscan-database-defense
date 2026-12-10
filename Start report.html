@@ -587,7 +587,7 @@ function openTableFromLink(){
 window.addEventListener('hashchange',openTableFromLink);openTableFromLink();
 
 const locateERD=document.createElement('a');locateERD.className='locate-erd';locateERD.textContent='Locate in ERD';entityPicker.closest('label').after(locateERD);
-function updateERDLink(){locateERD.href='assets/diagrams/Backup%20ERD.svg#'+encodeURIComponent(entitySelect.value);locateERD.setAttribute('aria-label','Locate '+entitySelect.value+' in the full ERD')}
+function updateERDLink(){locateERD.href=document.getElementById('pgerdImg').getAttribute('src').split('#')[0]+'#table='+encodeURIComponent(entitySelect.value);locateERD.setAttribute('aria-label','Locate '+entitySelect.value+' in the full ERD')}
 const inspectBeforeERDLink=inspect;inspect=function(name){inspectBeforeERDLink(name);updateERDLink()};updateERDLink();
 
 function formatConstraints(){
