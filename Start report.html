@@ -57,3 +57,11 @@ section:first-child .hero{flex:1;margin:0 0 14px;padding:clamp(20px,3vh,36px) cl
 section:first-child .hero h2{font-size:clamp(28px,3.1vw,44px);margin:0 0 20px}
 section:first-child .hero p{margin:0;font-size:16px;max-width:580px}
 section:first-child .figure strong{font-size:clamp(60px,7vw,90px);line-height:1.1}
+section:first-child>p:last-child{margin:0;font-size:14px}
+@media(min-width:761px) and (max-height:760px){
+main:has(section:first-child.active){padding-top:16px;padding-bottom:16px}
+section:first-child.active{min-height:calc(100dvh - 180px)}
+section:first-child h1{font-size:40px}
+section:first-child .hero h2{font-size:32px;margin-bottom:12px}
+section:first-child .hero{padding:22px 30px}
+}
