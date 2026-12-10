@@ -365,3 +365,11 @@ window.addEventListener('hashchange',openTableFromLink);openTableFromLink();
 
 const locateERD=document.createElement('a');locateERD.className='locate-erd';locateERD.textContent='Locate in ERD';entityPicker.closest('label').after(locateERD);
 function updateERDLink(){locateERD.href='assets/diagrams/MangroScan%20pgAdmin%20ERD.svg#table='+encodeURIComponent(entitySelect.value);locateERD.setAttribute('aria-label','Locate '+entitySelect.value+' in the full ERD')}
+const inspectBeforeERDLink=inspect;inspect=function(name){inspectBeforeERDLink(name);updateERDLink()};updateERDLink();
+
+function formatConstraints(){
+ const pre=document.querySelector('#entityPanel>details>pre');
+ if(!pre)return;
+ const list=document.createElement('div');list.className='constraint-list';
+ const rules=pre.textContent.split('\n').filter(Boolean);
+ if(!rules.length){const row=document.createElement('div');row.className='constraint-row';row.textContent='No constraint definitions available in this source.';list.append(row)}
