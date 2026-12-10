@@ -390,3 +390,11 @@ const tableDefinitions={"accuracy_metrics": "CREATE TABLE app.accuracy_metrics (
 function renderTableSQL(){
  const details=document.querySelector('#entityPanel>details');if(!details)return;
  const sql=tableDefinitions[entitySelect.value];if(!sql)return;
+ const section=document.createElement('div');section.className='table-sql';
+ const heading=document.createElement('h4');heading.textContent='How These Rules Are Declared';
+ const explanation=document.createElement('p');explanation.textContent='Column rules such as NOT NULL appear beside their data types. PRIMARY KEY, FOREIGN KEY, UNIQUE and CHECK constraints can be declared at table level. This CREATE TABLE statement combines the definitions from your SQL backup. Referenced tables and required types must exist before execution.';
+ const card=document.createElement('div');card.className='sql-card';
+ const bar=document.createElement('div');bar.className='sql-card-bar';
+ const label=document.createElement('span');label.textContent='POSTGRESQL';
+ const copy=document.createElement('button');copy.type='button';copy.textContent='Copy SQL';
+ copy.onclick=async()=>{try{await navigator.clipboard.writeText(sql);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy SQL',1500)}catch{copy.textContent='Select SQL to copy'}};
