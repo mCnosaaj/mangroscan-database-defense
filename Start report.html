@@ -298,3 +298,12 @@ function updatePicker(){toggle.replaceChildren(document.createTextNode(jumpSelec
 [...jumpSelect.options].forEach((option,i)=>{const b=document.createElement('button');b.type='button';b.className='picker-option';const label=document.createElement('span');label.textContent=option.text;const check=document.createElement('span');check.setAttribute('aria-hidden','true');b.append(label,check);b.onclick=()=>{show(i);closePicker();toggle.focus()};menu.append(b)});
 toggle.onclick=()=>{const opening=menu.hidden;menu.hidden=!opening;toggle.setAttribute('aria-expanded',String(opening));if(opening)menu.children[pos].focus()};
 picker.addEventListener('keydown',e=>{if(e.key==='Escape'){closePicker();toggle.focus();e.stopPropagation()}if(!menu.hidden&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){e.preventDefault();e.stopPropagation();let index=[...menu.children].indexOf(document.activeElement);index=e.key==='Home'?0:e.key==='End'?menu.children.length-1:(index+(e.key==='ArrowDown'?1:-1)+menu.children.length)%menu.children.length;menu.children[index].focus()}});
+document.addEventListener('click',e=>{if(!picker.contains(e.target))closePicker()});
+const originalShow=show;
+show=function(i){
+ originalShow(i);
+ if(new URLSearchParams(location.hash.slice(1)).has('table')){
+  history.replaceState(null,'',location.pathname+location.search);
+ }
+ updatePicker();
+ try{localStorage.setItem('mangroscan.currentSlide',String(pos))}catch{}
