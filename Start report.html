@@ -398,3 +398,11 @@ function renderTableSQL(){
  const label=document.createElement('span');label.textContent='POSTGRESQL';
  const copy=document.createElement('button');copy.type='button';copy.textContent='Copy SQL';
  copy.onclick=async()=>{try{await navigator.clipboard.writeText(sql);copy.textContent='Copied';setTimeout(()=>copy.textContent='Copy SQL',1500)}catch{copy.textContent='Select SQL to copy'}};
+ bar.append(label,copy);
+ const pre=document.createElement('pre'),code=document.createElement('code');
+ const tokens=sql.split(/(CREATE TABLE|CONSTRAINT|PRIMARY KEY|FOREIGN KEY|REFERENCES|NOT NULL|UNIQUE|CHECK|DEFAULT|ON DELETE|CASCADE|RESTRICT)/g);
+ tokens.forEach((token,i)=>{if(i%2){const span=document.createElement('span');span.className='sql-keyword';span.textContent=token;code.append(span)}else code.append(document.createTextNode(token))});
+ pre.append(code);card.append(bar,pre);section.append(heading,explanation,card);details.append(section);
+}
+const inspectBeforeTableSQL=inspect;inspect=function(name){inspectBeforeTableSQL(name);renderTableSQL()};renderTableSQL();
+</script></html>
