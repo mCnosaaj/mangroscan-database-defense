@@ -24,10 +24,62 @@
   /><meta
     property="og:image"
     content="assets/images/mangroscan-drone.png"
-  /><meta name="theme-color" content="#103d35" /><link
+  /><meta name="theme-color" content="#103d35" /><script>
+    /* Show the intro loader once per browser session. */
+    try {
+      if (!sessionStorage.getItem("mgLoaderSeen")) {
+        sessionStorage.setItem("mgLoaderSeen", "1");
+        document.documentElement.classList.add("mg-loading");
+      }
+    } catch (e) {}
+  </script>
+  <link
     rel="stylesheet"
     href="assets/css/report.css"
   />
+  <div class="mg-loader" id="mgLoader" role="status" aria-label="Loading MangroScan report">
+    <div class="mg-loader-inner">
+      <div class="drone" aria-hidden="true">
+        <img class="drone-body" src="assets/images/drone/body.png" alt="" width="1024" height="812" />
+        <img class="drone-wave w1" src="assets/images/drone/wave-1.png" alt="" />
+        <img class="drone-wave w2" src="assets/images/drone/wave-2.png" alt="" />
+        <img class="drone-wave w3" src="assets/images/drone/wave-3.png" alt="" />
+        <img class="drone-prop tl" src="assets/images/drone/prop-tl.png" alt="" />
+        <img class="drone-prop tr" src="assets/images/drone/prop-tr.png" alt="" />
+        <img class="drone-prop br" src="assets/images/drone/prop-br.png" alt="" />
+        <img class="drone-prop bl" src="assets/images/drone/prop-bl.png" alt="" />
+        <img class="drone-hubs" src="assets/images/drone/hubs.png" alt="" />
+      </div>
+      <span class="mg-loader-name" aria-hidden="true">MangroScan</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var el = document.getElementById("mgLoader");
+      if (!root.classList.contains("mg-loading")) {
+        el.remove();
+        return;
+      }
+      var start = performance.now();
+      var done = false;
+      function hide() {
+        if (done) return;
+        done = true;
+        /* Stay up at least 600ms so a fast load does not flash. */
+        setTimeout(function () {
+          root.classList.add("mg-loaded");
+          setTimeout(function () {
+            el.remove();
+            root.classList.remove("mg-loading", "mg-loaded");
+          }, 500);
+        }, Math.max(0, 600 - (performance.now() - start)));
+      }
+      if (document.readyState === "complete") hide();
+      else window.addEventListener("load", hide);
+      setTimeout(hide, 4000); /* never hold the page longer than 4s */
+    })();
+  </script>
   <header>
     <a class="brand-logo" href="#home" aria-label="MangroScan home"
       ><span>MANGROSC</span
@@ -53,10 +105,21 @@
           </p>
         </div>
         <div class="cover-art">
-          <img
-            src="assets/images/mangroscan-drone.png"
-            alt="MangroScan survey drone with propellers and signal waves"
-          />
+          <div
+            class="drone"
+            role="img"
+            aria-label="MangroScan survey drone with propellers and signal waves"
+          >
+            <img class="drone-body" src="assets/images/drone/body.png" alt="" width="1024" height="812" />
+            <img class="drone-wave w1" src="assets/images/drone/wave-1.png" alt="" />
+            <img class="drone-wave w2" src="assets/images/drone/wave-2.png" alt="" />
+            <img class="drone-wave w3" src="assets/images/drone/wave-3.png" alt="" />
+            <img class="drone-prop tl" src="assets/images/drone/prop-tl.png" alt="" />
+            <img class="drone-prop tr" src="assets/images/drone/prop-tr.png" alt="" />
+            <img class="drone-prop br" src="assets/images/drone/prop-br.png" alt="" />
+            <img class="drone-prop bl" src="assets/images/drone/prop-bl.png" alt="" />
+            <img class="drone-hubs" src="assets/images/drone/hubs.png" alt="" />
+          </div>
         </div>
       </div>
       <div class="cover-q">

@@ -1153,16 +1153,133 @@ section.cover .project-subtitle::after {
   border: 1px solid #cfdccb;
   pointer-events: none;
 }
-.cover-art img {
+/* Cover drone: the illustration split into layers (body, waves, propellers,
+   hubs) that line up exactly with the original PNG when nothing is moving. */
+.drone {
   position: relative;
   width: 100%;
-  height: auto;
-  filter: drop-shadow(0 14px 18px #0a2a2455);
-  animation: cover-float 6s ease-in-out infinite;
+  aspect-ratio: 1024 / 812;
+  animation: drone-hover 5s ease-in-out infinite;
+  will-change: transform;
 }
-@keyframes cover-float {
+.drone img {
+  position: absolute;
+  display: block;
+  max-width: none;
+  pointer-events: none;
+  user-select: none;
+}
+.drone-body,
+.drone-hubs {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.drone-body,
+.drone-wave {
+  filter: drop-shadow(0 14px 18px #0a2a2455);
+}
+.drone-wave {
+  transform-origin: 50% -120%;
+  animation: drone-signal 2.4s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+.drone-wave.w1 {
+  left: 36.133%;
+  top: 57.759%;
+  width: 27.637%;
+  height: 14.532%;
+}
+.drone-wave.w2 {
+  left: 28.32%;
+  top: 67.488%;
+  width: 43.262%;
+  height: 18.719%;
+  animation-delay: -2.1s;
+}
+.drone-wave.w3 {
+  left: 20.605%;
+  top: 77.586%;
+  width: 58.691%;
+  height: 22.414%;
+  animation-delay: -1.8s;
+}
+.drone-prop {
+  animation: drone-spin 0.6s linear infinite;
+  will-change: transform;
+}
+.drone-prop.tl {
+  left: 1.074%;
+  top: 0.123%;
+  width: 32.422%;
+  height: 16.995%;
+  transform-origin: 52.03% 43.57%;
+}
+.drone-prop.tr {
+  left: 66.602%;
+  top: 0;
+  width: 32.715%;
+  height: 17.241%;
+  transform-origin: 47.16% 44.2%;
+  animation-direction: reverse;
+  animation-delay: -0.22s;
+}
+.drone-prop.br {
+  left: 74.023%;
+  top: 25.739%;
+  width: 25.977%;
+  height: 24.015%;
+  transform-origin: 55.26% 45.83%;
+  animation-delay: -0.37s;
+}
+.drone-prop.bl {
+  left: 0;
+  top: 25.985%;
+  width: 26.074%;
+  height: 24.507%;
+  transform-origin: 45.79% 44.66%;
+  animation-direction: reverse;
+  animation-delay: -0.11s;
+}
+/* Rotate inside a flattened plane so the blades sweep a tilted disc. */
+@keyframes drone-spin {
+  from {
+    transform: scaleY(0.68) rotate(0deg) scaleY(1.4706);
+  }
+  to {
+    transform: scaleY(0.68) rotate(360deg) scaleY(1.4706);
+  }
+}
+@keyframes drone-hover {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-5px);
+  }
+}
+@keyframes drone-signal {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.985);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.cover-eyebrow i {
+  animation: eyebrow-blink 1.6s ease-in-out infinite;
+}
+@keyframes eyebrow-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
   }
 }
 .cover-q {
@@ -1333,12 +1450,16 @@ section.cover > p.cover-meta {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cover-art img {
+  .drone,
+  .drone img,
+  .cover-eyebrow i {
     animation: none;
   }
 }
 @media print {
-  .cover-art img {
+  .drone,
+  .drone img,
+  .cover-eyebrow i {
     animation: none;
   }
   .cover-stats button {
@@ -2325,9 +2446,6 @@ section.active .chipset > span {
 section.pm > details[open] > :not(summary) {
   animation: mgUp 0.35s ease-out;
 }
-.cover-art img {
-  animation: mgFloat 6s ease-in-out infinite;
-}
 .pm .stats > div,
 .pm .src,
 .pm .note,
@@ -2425,3 +2543,55 @@ section.pm ol li:hover {
   }
 }
 /* end motion v1 */
+
+/* Intro loader: shown once per session (html.mg-loading is set by an inline
+   script in the page head), fades out when the page has loaded. */
+.mg-loader {
+  display: none;
+}
+html.mg-loading .mg-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 50% 42%,
+    #4f9a72 0%,
+    #2c6d52 38%,
+    #163f35 100%
+  );
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+html.mg-loaded .mg-loader {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mg-loader-inner {
+  display: grid;
+  justify-items: center;
+  gap: 26px;
+  width: min(56vw, 230px);
+}
+.mg-loader-name {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: reduce) {
+  html.mg-loading .mg-loader {
+    transition: none;
+  }
+}
+@media print {
+  html.mg-loading .mg-loader {
+    display: none;
+  }
+}
