@@ -588,3 +588,22 @@ section code,
     font-size: 12px;
   }
 }
+
+/* Keep original drone colors; enlarge fine details and separate its outline from the header. */
+header .brand-logo {
+  gap: 4px;
+  flex-shrink: 0;
+}
+header .brand-logo img {
+  width: 64px;
+  height: 50px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 0.7px rgba(235, 247, 225, 0.75)) drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+@media (max-width: 760px) {
+  header .brand-logo img {
+    width: 50px;
+    height: 40px;
+  }
+}
